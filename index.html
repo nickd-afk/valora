@@ -162,7 +162,7 @@ function seiteBriefing(){
       ${i?`<span class="aktion ${i.aktion}">${AKTION[i.aktion]}</span>`:""}</span></button>`}).join("")}</div>
   ${liste.every(p=>p.kauf>0)?"":`<div class="kasten"><p>Bei mindestens einer Position fehlt der Kaufpreis. Lies deine CSV-Datei ein, dann siehst du hier Plus und Minus.</p><button class="knopf" data-gehe="positionen" style="margin-top:12px">CSV-Datei einlesen</button></div>`}
   ${liste.some(p=>lage(p)?.etwa)?`<p class="klein" style="margin-top:16px">„Etwa“ heißt: mit dem letzten Börsenkurs geschätzt. Genau ist der Wert bei Trade Republic.</p>`:""}
-  <p class="klein" style="margin-top:16px">VALORA fasst zusammen, was andere berichten und erwarten. Das ist keine Anlageberatung.</p>`;
+  <p class="klein" style="margin-top:16px">${B.ki?"Eine KI hat die Texte zusammengefasst und kann Fehler machen. Prüfe Wichtiges über den Quellenlink. ":"VALORA fasst zusammen, was andere berichten und erwarten. "}Das ist keine Anlageberatung.</p>`;
 }
 
 /* ---------- Eine Position ---------- */
@@ -174,15 +174,16 @@ function lage(p){
   if(tr&&!(preis&&preis.am>trAm)) return {...fertig(1+tr.prozent/100,{etwa:"",am:trAm}),prozent:tr.prozent};
   return preis?.wert>0?fertig(preis.wert/p.kauf,{etwa:"etwa ",am:preis.am}):null;
 }
+const meldungen=l=>`<ul class="news">${l.map(n=>`<li>${esc(n.t)}<span class="quelle"><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.q)}</a>${n.nur?" (nur Überschrift gelesen)":""}</span></li>`).join("")}</ul>`;
 function seitePosition(p){
   const i=infos(p.id);
   return `<button class="zurueck" data-gehe="briefing">Zurück zum Briefing</button>
   <h1>${esc(p.name)}</h1><p class="klein">${esc(p.art)}${isinOk(p.id)?", ISIN "+esc(p.id):""}</p>
   ${i?`<div style="display:flex;gap:12px;align-items:center;margin-top:16px">${pfeil(i.trend)}<strong>${esc(i.trendText)}</strong></div>${i.stand&&i.stand!==B.datum?`<p class="klein" style="margin-top:8px">Diese Auswertung ist vom ${tag(i.stand)}. Eine neuere hat heute nicht geklappt.</p>`:""}
   <h2>Was ist passiert?</h2>
-  ${i.passiert.length?"":"<p>Keine wichtigen Neuigkeiten.</p>"}<ul class="news">${i.passiert.map(n=>`<li>${esc(n.t)}<span class="quelle"><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.q)}</a>${n.nur?" (nur Überschrift gelesen)":""}</span></li>`).join("")}</ul>
+  ${i.passiert.length?"":"<p>Keine wichtigen Neuigkeiten.</p>"}${meldungen(i.passiert)}
   ${i.warum?`<h2>Was steckt dahinter?</h2><p>${esc(i.warum)}</p>`:""}
-  <h2>Was erwarten Fachleute?</h2><p>${esc(i.experten||"In den aktuellen Meldungen steht dazu nichts.")}</p>${i.expertenQuelle?`<span class="quelle"><a href="${esc(i.expertenQuelle.u)}" target="_blank" rel="noopener noreferrer">${esc(i.expertenQuelle.q)}</a></span>`:""}
+  <h2>Was erwarten Fachleute?</h2>${i.prognosen?.length?meldungen(i.prognosen):`<p>${esc(i.experten||"In den aktuellen Meldungen steht dazu nichts.")}</p>`}${i.expertenQuelle?`<span class="quelle"><a href="${esc(i.expertenQuelle.u)}" target="_blank" rel="noopener noreferrer">${esc(i.expertenQuelle.q)}</a></span>`:""}
   <h2>Handlungsbedarf</h2><p><span class="aktion ${i.aktion}" style="margin:0 6px 0 0">${AKTION[i.aktion]}</span>${i.achten?`Achte auf: ${esc(i.achten)}`:""}</p>`
   :`<p style="margin-top:16px">Diese Position ist noch nicht im Morgenbriefing eingetragen, deshalb fehlt die Auswertung. Den Verlust kannst du unten trotzdem ausrechnen.</p>`}
   <section class="kasten" id="verlust">${verlust(p)}</section>
