@@ -1,0 +1,5 @@
+{
+  "US5533681012": { "am": "2026-12-27", "jahr": { "tief": 31.63, "hoch": 76.80 }, "ziele": { "tief": 40, "mitte": 62.94, "hoch": 100, "text": "Kursziele von 18 Analysten" } },
+  "US5949181045": { "am": "2026-12-27", "jahr": { "tief": 349.20, "hoch": 559.15 }, "ziele": { "tief": 440, "mitte": 635.32, "hoch": 870, "text": "Kursziele von 58 Analysten" } },
+  "BTC": { "am": "2026-12-27", "ziele": { "tief": 60000, "hoch": 104038, "text": "Mehrere Prognosen für 2027, ohne Ausreißer" } }
+}
