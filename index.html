@@ -6,6 +6,8 @@
 <title>VALORA</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-title" content="VALORA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="symbol.png">
 <style>
 :root{
   color-scheme:light;
@@ -349,14 +351,58 @@ function verbindeImport(){
   };
 }
 
-/* ---------- 7 Uhr ---------- */
+/* ---------- 7 Uhr: Meldung auf den Sperrbildschirm ---------- */
+const SECRET="https://github.com/nickd-afk/valora/settings/secrets/actions";
+const pushGeht=()=>location.protocol==="https:"&&"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+let push={abo:null,bereit:null,code:"",info:""};
 function seiteMeldung(){
-  const auf=liste.filter(p=>infos(p.id)&&infos(p.id).aktion!=="nichts");
-  const kopf=!auf.length?"Heute nichts zu tun":auf.length===1?`${auf[0].name} beobachten`:`${auf.length} Positionen beobachten`;
-  const text=auf.length?`${auf[0].name}: ${infos(auf[0].id).satz}`:"Bei deinen Positionen gibt es nichts Dringendes.";
-  return `<h1>So meldet sich VALORA morgens</h1><p class="klein" style="margin-top:6px">Vorschau. Echte Meldungen kommen erst, wenn VALORA online ist.</p>
-  <div class="sperre"><p>${datum}</p><p class="uhr">7:00</p><div class="push"><i>V</i><div><strong>${esc(kopf)}</strong><br>${esc(text)}</div></div></div>`;
+  const m=B?.meldung||{titel:"Dein Briefing ist da",text:B?.kurz||""};
+  return `<h1>Meldung um 7 Uhr</h1><p style="margin-top:8px">VALORA schickt dir jeden Morgen das Wichtigste auf den Sperrbildschirm.</p>
+  <section class="kasten" id="push" style="margin-top:18px"></section>
+  <h2>So sieht sie aus</h2>
+  <div class="sperre"><p>${datum}</p><p class="uhr">7:00</p><div class="push"><i>V</i><div><strong>${esc(m.titel)}</strong><br>${esc(m.text).replace(/\n/g,"<br>")}</div></div></div>`;
 }
+function zeichnePush(){
+  const k=document.getElementById("push"); if(!k) return;
+  const info=`<p class="meldung" role="status">${esc(push.info)}</p>`;
+  if(!pushGeht()) k.innerHTML=`<h2>Hier nicht möglich</h2><p>Öffne VALORA auf dem iPhone über das Symbol auf dem Home-Bildschirm. In Safari selbst gibt es keine Meldungen.</p><p class="klein" style="margin-top:10px">Du hast die App schon so geöffnet? Dann lege das Symbol in Safari über „Teilen“ und „Zum Home-Bildschirm“ neu an. Lies danach deine CSV-Datei dort noch einmal ein. Nötig ist iOS 16.4 oder neuer.</p>`;
+  else if(Notification.permission==="denied") k.innerHTML=`<h2>Mitteilungen sind gesperrt</h2><p>Erlaube sie auf dem iPhone unter Einstellungen, Mitteilungen, VALORA. Öffne die App danach neu.</p>`;
+  else if(push.code) k.innerHTML=`<h2>Noch ein Schritt</h2><p>Hinterlege diesen Code einmal bei GitHub. Er wird nur jetzt angezeigt. Schicke ihn niemandem.</p>
+    <label class="feld" style="margin:14px 0">Dein Code<textarea id="code" readonly rows="3" style="width:100%;font-size:16px;border-radius:9px;padding:10px;background:var(--surface);color:var(--ink)">${esc(push.code)}</textarea></label>
+    <button class="knopf" id="kopieren">Code kopieren</button>${info}
+    <ol><li>Kopiere den Code.</li><li>Öffne <a href="${SECRET}" target="_blank" rel="noopener noreferrer">die Geheimnisse bei GitHub</a> und melde dich an.</li><li>Tippe auf „New repository secret“. Gibt es MELDE_CODE schon, bearbeite diesen Eintrag.</li><li>Name: <b>MELDE_CODE</b>. Füge den Code bei „Secret“ ein und speichere.</li></ol>`;
+  else if(push.abo) k.innerHTML=`<h2>Auf diesem iPhone eingeschaltet</h2><p>Die Meldung kommt, sobald dein Code bei GitHub hinterlegt ist.</p>
+    <div style="display:grid;gap:10px;margin-top:14px"><button class="knopf" id="probieren">Probemeldung anzeigen</button><button class="knopf still" id="neuerCode">Neuen Code erstellen</button><button class="knopf still" id="aus">Meldungen ausschalten</button></div>${info}`;
+  else k.innerHTML=`<h2>Noch ausgeschaltet</h2><p>Tippe auf den Knopf und erlaube die Mitteilungen.</p><button class="knopf" id="ein" style="margin-top:14px"${push.bereit?"":" disabled"}>Meldungen einschalten</button>${info}`;
+  const an=(id,f)=>{const e=document.getElementById(id); if(e) e.onclick=async()=>{e.disabled=true;push.info="";try{await f()}catch(x){if(x.name==="Hand"){e.disabled=false;return}push.info=x.name==="NotAllowedError"?"Mitteilungen wurden nicht erlaubt.":"Das hat nicht geklappt. Schließe die App ganz und versuche es noch einmal."}zeichnePush()}};
+  an("ein",einschalten);
+  an("neuerCode",async()=>{ if(confirm("Neuen Code erstellen? Der alte Code funktioniert danach nicht mehr.")) await einschalten(); });
+  an("aus",async()=>{ if(confirm("Meldungen auf diesem Gerät ausschalten?")){ await push.abo.unsubscribe(); push.abo=null; push.info="Meldungen sind ausgeschaltet."; } });
+  an("probieren",async()=>{ const m=B?.meldung||{titel:"Dein Briefing ist da",text:B?.kurz||""}; await push.bereit.reg.showNotification(m.titel,{body:m.text,icon:"symbol.png",tag:"valora-probe"}); push.info="Probemeldung angezeigt."; });
+  an("kopieren",async()=>{ try{await navigator.clipboard.writeText(push.code)}catch{const c=document.getElementById("code");c.focus();c.select();push.info="Bitte den markierten Code von Hand kopieren.";document.querySelector("#push .meldung").textContent=push.info;throw {name:"Hand"}} push.info="Code kopiert."; });
+}
+// Schlüssel schon vorher erzeugen, damit die Erlaubnis direkt nach dem Antippen abgefragt werden kann
+async function bereitePush(){
+  if(!pushGeht()) return;
+  try{
+    if(!push.bereit){
+      await navigator.serviceWorker.register("sw.js"); const reg=await navigator.serviceWorker.ready;
+      push.abo=await reg.pushManager.getSubscription(); push.bereit={reg,paar:await neuesPaar()};
+    }
+  }catch{ push.info="Meldungen lassen sich hier gerade nicht einschalten. Prüfe deine Internetverbindung und öffne die App neu."; }
+  zeichnePush();
+}
+const neuesPaar=()=>crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+async function einschalten(){
+  const {reg,paar}=push.bereit;
+  if(await Notification.requestPermission()!=="granted") throw Object.assign(new Error(),{name:"NotAllowedError"});
+  const alt=await reg.pushManager.getSubscription(); if(alt) await alt.unsubscribe();
+  push.abo=null;
+  const abo=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:new Uint8Array(await crypto.subtle.exportKey("raw",paar.publicKey))});
+  const j=await crypto.subtle.exportKey("jwk",paar.privateKey);
+  push.abo=abo; push.code=machCode(abo.toJSON(),j); push.bereit.paar=await neuesPaar();
+}
+const machCode=(a,j)=>btoa(JSON.stringify({e:a.endpoint,p:a.keys.p256dh,a:a.keys.auth,x:j.x,y:j.y,d:j.d})).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 
 /* ---------- Eingaben prüfen ---------- */
 function lies(input,pflicht=true,nullOk=false){
@@ -416,6 +462,7 @@ function zeichne(){
   inhalt.innerHTML=p?seitePosition(p):{positionen:seitePositionen,meldung:seiteMeldung}[ort]?.()||seiteBriefing();
   document.querySelectorAll("nav button").forEach(b=>b.dataset.gehe===(ort==="position"?"briefing":ort)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   verbinde();
+  if(ort==="meldung"){zeichnePush();bereitePush()}else push.code=push.info="";
 }
 function gehe(o,id=null){ort=o;offen=id;zeichne();inhalt.focus({preventScroll:true});scrollTo(0,0)}
 document.addEventListener("click",e=>{

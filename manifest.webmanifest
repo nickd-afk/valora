@@ -1,0 +1,12 @@
+{
+  "name": "VALORA",
+  "short_name": "VALORA",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fbfb",
+  "theme_color": "#f8fbfb",
+  "icons": [{ "src": "symbol.png", "sizes": "512x512", "type": "image/png" }]
+}
