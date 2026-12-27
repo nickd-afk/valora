@@ -48,4 +48,10 @@ jobs:
         with:
           path: seite
       - id: online
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # GitHub hat beim Veröffentlichen manchmal kurze Aussetzer: nach einer Pause noch einmal versuchen
+      - if: steps.online.outcome == 'failure'
+        run: sleep 90
+      - if: steps.online.outcome == 'failure'
         uses: actions/deploy-pages@v5
