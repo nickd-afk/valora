@@ -2,8 +2,9 @@ name: VALORA Briefing
 
 on:
   schedule:
-    # Weltzeit: im Winter 5:37 Uhr, im Sommer 6:37 Uhr deutscher Zeit
-    - cron: "37 4 * * *"
+    # Deutsche Zeit, mit Vorlauf für Verspätungen bei GitHub. Die Meldung wartet danach bis 7 Uhr.
+    - cron: "37 5 * * *"
+      timezone: "Europe/Berlin"
   workflow_dispatch:
   push:
     branches: [main]
@@ -42,7 +43,7 @@ jobs:
           git add briefing.js
           git diff --cached --quiet || (git commit -m "Briefing aktualisiert" && git push)
       - name: App zusammenstellen
-        run: mkdir seite && cp index.html briefing.js seite/
+        run: mkdir seite && cp index.html briefing.js sw.js manifest.webmanifest symbol.png seite/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -55,3 +56,23 @@ jobs:
         run: sleep 90
       - if: steps.online.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+  meldung:
+    needs: briefing
+    # Auch wenn das Briefing scheitert, kommt eine Meldung mit diesem Hinweis
+    if: always() && github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Meldung senden
+        env:
+          MELDE_CODE: ${{ secrets.MELDE_CODE }}
+        run: node programm/meldung.mjs ${{ github.event_name == 'schedule' && '--um-sieben' || '' }}
