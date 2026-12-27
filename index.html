@@ -135,12 +135,14 @@ let liste=laden(), ort="briefing", offen=null;
 /* ---------- Helfer ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/ (?=[$%€](?![\w]))/g,"\u00a0");
 const euro=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:n>=10000?0:2,minimumFractionDigits:n>=10000?0:2});
+const rund=(l,n)=>l.etwa&&Math.abs(n)>=1?Math.round(n).toLocaleString("de-DE")+" %":pro(n);
 const pro=n=>n.toLocaleString("de-DE",{maximumFractionDigits:1})+" %";
 const roh=n=>n==null?"":String(n).replace(".",",");
 const datum=B?new Date(B.datum+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}):"";
 const tag=d=>new Date(d+"T12:00").toLocaleDateString("de-DE",{day:"numeric",month:"numeric",year:"numeric"});
 const heuteIso=()=>new Date().toLocaleDateString("sv-SE");
 const alter=()=>Math.round((new Date(heuteIso()+"T12:00")-new Date(B.datum+"T12:00"))/864e5);
+const iso=d=>/^\d+\.\d+\.\d{4}$/.test(d)?d.split(".").reverse().map(x=>x.padStart(2,"0")).join("-"):"";
 const infos=id=>B?.positionen[id]||null;
 const inEuro=d=>d*B.dollarInEuro;
 const PFEIL={auf:["Trend positiv","M5 17L17 6M9 6h8v8"],ab:["Trend negativ","M5 6l12 11M9 17h8V9"],gemischt:["Trend gemischt","M3 14l5-7 5 9 6-9"],offen:["Noch kein Briefing","M6 12h.01M12 12h.01M18 12h.01"]};
@@ -156,17 +158,21 @@ function seiteBriefing(){
     const i=infos(p.id), l=lage(p);
     return `<button class="eintrag" data-offen="${esc(p.id)}">${pfeil(i?i.trend:"offen")}<span><span class="name">${esc(p.name)}</span>
       <span>${i?esc(i.satz):"Noch keine Auswertung vorhanden."}</span>
-      ${l?`<span class="klein">${l.prozent<0?`Du bist <b class="minus">${pro(-l.prozent)} im Minus</b>`:`Du bist <b class="plus">${pro(l.prozent)} im Plus</b>`}${`, Stand ${esc(p.tr.am)}`}</span>`:""}
+      ${l?`<span class="klein">${l.prozent<0?`Du bist ${l.etwa}<b class="minus">${rund(l,-l.prozent)} im Minus</b>`:`Du bist ${l.etwa}<b class="plus">${rund(l,l.prozent)} im Plus</b>`}, Kurs vom ${tag(l.am)}</span>`:""}
       ${i?`<span class="aktion ${i.aktion}">${AKTION[i.aktion]}</span>`:""}</span></button>`}).join("")}</div>
+  ${liste.every(p=>p.kauf>0)?"":`<div class="kasten"><p>Bei mindestens einer Position fehlt der Kaufpreis. Lies deine CSV-Datei ein, dann siehst du hier Plus und Minus.</p><button class="knopf" data-gehe="positionen" style="margin-top:12px">CSV-Datei einlesen</button></div>`}
+  ${liste.some(p=>lage(p)?.etwa)?`<p class="klein" style="margin-top:16px">„Etwa“ heißt: mit dem letzten Börsenkurs geschätzt. Genau ist der Wert bei Trade Republic.</p>`:""}
   <p class="klein" style="margin-top:16px">VALORA fasst zusammen, was andere berichten und erwarten. Das ist keine Anlageberatung.</p>`;
 }
 
 /* ---------- Eine Position ---------- */
 function lage(p){
-  // Prozentwert kommt immer von Trade Republic, VALORA schätzt ihn nicht selbst
-  if(!(p.kauf>0)||!p.tr||!Number.isFinite(p.tr.prozent)||p.tr.prozent<=-100) return null;
-  const f=1+p.tr.prozent/100;
-  return {kauf:p.kauf,kurs:p.kauf*f,prozent:p.tr.prozent,noetig:(1/f-1)*100};
+  // Der neuere Wert gilt: eingetragener Prozentwert aus Trade Republic oder Schätzung mit dem letzten Börsenkurs
+  if(!(p.kauf>0)) return null;
+  const preis=infos(p.id)?.preis, tr=p.tr&&Number.isFinite(p.tr.prozent)&&p.tr.prozent>-100?p.tr:null, trAm=tr?iso(tr.am):"";
+  const fertig=(f,mehr)=>({kauf:p.kauf,kurs:p.kauf*f,prozent:(f-1)*100,noetig:(1/f-1)*100,...mehr});
+  if(tr&&!(preis&&preis.am>trAm)) return {...fertig(1+tr.prozent/100,{etwa:"",am:trAm}),prozent:tr.prozent};
+  return preis?.wert>0?fertig(preis.wert/p.kauf,{etwa:"etwa ",am:preis.am}):null;
 }
 function seitePosition(p){
   const i=infos(p.id);
@@ -188,15 +194,15 @@ function verlust(p){
   <form id="rechner" novalidate>
     <label class="feld">Kaufpreis pro Stück (€)<input name="kauf" inputmode="decimal" autocomplete="off" value="${roh(p.kauf)}"></label>
     <div class="reihe"><label class="feld">Bei Trade Republic bist du<select name="richtung"><option value="-1">im Minus</option><option value="1"${p.tr?.prozent>=0?" selected":""}>im Plus</option></select></label>
-    <label class="feld">Prozent (%)<input name="prozent" inputmode="decimal" autocomplete="off" value="${p.tr?roh(Math.abs(p.tr.prozent)):""}"></label></div>
-    <p class="klein">${p.tr?`Eingetragen am ${esc(p.tr.am)}. `:""}Den Prozentwert findest du bei Trade Republic auf der Seite der Position. Achte darauf, dass dort „Seit Kauf“ gemeint ist und nicht der heutige Tag.</p>
+    <label class="feld">Prozent (%)<input name="prozent" inputmode="decimal" autocomplete="off" value="${p.tr&&!lage(p)?.etwa?roh(Math.abs(p.tr.prozent)):""}"></label></div>
+    <p class="klein">${p.tr?`Zuletzt eingetragen am ${esc(p.tr.am)}. `:""}Für einen genauen Wert trage den Prozentwert aus Trade Republic ein. Du findest ihn dort auf der Seite der Position. Achte darauf, dass dort „Seit Kauf“ gemeint ist und nicht der heutige Tag.</p>
     <button class="knopf">Auswerten</button><p class="meldung" role="status"></p></form>
   ${l?auswertung(p,l,i):""}`;
 }
 function auswertung(p,l,i){
   const z=i?.ziele&&{tief:inEuro(i.ziele.tief),mitte:i.ziele.mitte?inEuro(i.ziele.mitte):null,hoch:inEuro(i.ziele.hoch),text:i.ziele.text,am:i.zieleAm};
   const j=i?.jahr&&{tief:inEuro(i.jahr.tief),hoch:inEuro(i.jahr.hoch)};
-  if(l.prozent>=0) return `<div id="ergebnis" tabindex="-1"><p class="gross plus">${pro(l.prozent)} im Plus</p><p style="margin-top:6px">Du hast hier keinen Verlust aufzuholen.</p>${z?skala(l,z,j):""}</div>`;
+  if(l.prozent>=0) return `<div id="ergebnis" tabindex="-1"><p class="gross plus">${l.etwa&&"Etwa "}${rund(l,l.prozent)} im Plus</p>${l.etwa?`<p class="klein">Geschätzt mit dem Kurs vom ${tag(l.am)}.</p>`:""}<p style="margin-top:6px">Du hast hier keinen Verlust aufzuholen.</p>${z?skala(l,z,j):""}</div>`;
   const punkte=[];
   if(z){
     if(l.kauf<=z.tief) punkte.push(z.mitte?"<b>Dafür spricht:</b> Selbst das niedrigste Kursziel der Analysten liegt über deinem Kaufpreis.":"<b>Dafür spricht:</b> Alle hier gezeigten Prognosen liegen über deinem Kaufpreis. Einzelne Fachleute sind deutlich pessimistischer.");
@@ -206,8 +212,8 @@ function auswertung(p,l,i){
   } else punkte.push(p.art==="ETF"?"Für ETFs gibt es keine Kursziele wie bei Aktien. Breit gestreute Welt-ETFs haben Verluste in der Vergangenheit meist wieder aufgeholt, das konnte aber viele Jahre dauern.":"Für diese Position liegen noch keine Kursziele vor.");
   if(j) punkte.push(l.kauf<=j.hoch?"In den letzten zwölf Monaten stand der Kurs schon einmal so hoch wie dein Kaufpreis.":"In den letzten zwölf Monaten hat der Kurs deinen Kaufpreis nie erreicht.");
   if(z) punkte.push((z.mitte?"Kursziele":"Prognosen")+" sind Schätzungen, oft zu optimistisch, und können sich schnell ändern.");
-  return `<div id="ergebnis" tabindex="-1"><p class="gross minus">${pro(-l.prozent)} im Minus</p>
-  <p style="margin-top:6px">Um deinen Kaufpreis wieder zu erreichen, muss der Kurs um <b>${pro(l.noetig)}</b> steigen.</p>
+  return `<div id="ergebnis" tabindex="-1"><p class="gross minus">${l.etwa&&"Etwa "}${rund(l,-l.prozent)} im Minus</p>${l.etwa?`<p class="klein">Geschätzt mit dem Kurs vom ${tag(l.am)}.</p>`:""}
+  <p style="margin-top:6px">Um deinen Kaufpreis wieder zu erreichen, muss der Kurs um ${l.etwa}<b>${rund(l,l.noetig)}</b> steigen.</p>
   ${z?skala(l,z,j):""}
   <ul class="urteil" style="margin-top:14px">${punkte.map(t=>`<li>${t}</li>`).join("")}</ul>
   <h2 style="margin-top:20px">Bevor du entscheidest</h2>
