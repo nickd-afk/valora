@@ -1,41 +1,62 @@
 // Wird jeden Morgen automatisch erstellt.
 window.BRIEFING = {
  "datum": "2026-12-27",
+ "ki": true,
  "dollarInEuro": 0.93502,
- "kurz": "Heute lohnt sich ein Blick auf Microsoft.",
+ "kurz": "Heute lohnt sich ein Blick auf Microsoft und Bitcoin.",
  "positionen": {
   "US5949181045": {
    "stand": "2026-12-27",
    "trend": "gemischt",
-   "trendText": "gemischte Entwicklung, leichte Abwärtsbewegung",
+   "trendText": "gemischte Entwicklung, leicht rückläufig",
    "aktion": "beobachten",
-   "satz": "Microsoft-Aktie fällt heute 1,3 % trotz starkem Azure-Wachstum, KI-Ausbau und Analysten-Prognosen bleiben gemischt.",
+   "satz": "Microsoft liegt seit Jahresbeginn 1,3 % im Minus, trotz starkem Azure-Wachstum und KI-Ausbau.",
    "passiert": [
     {
-     "t": "Microsoft fällt 1,3 % trotz 48 % Azure-Wachstum.",
+     "t": "Microsoft liegt seit Jahresbeginn 1,3 % im Minus, Azure wächst 48 %.",
      "q": "Yahoo Finance",
      "u": "https://www.tikr.com/blog/microsoft-is-down-1-3-in-2026-despite-48-azure-growth-januarys-report-must-show-capex-pays?ref=yahoofinance&tlnk=yf-261227-phcghv3f&.tsrc=rss"
     },
     {
-     "t": "KI-Ausbau lässt Microsoft zusammen mit Nvidia und vier weiteren Unternehmen $470 Mrd. mehr verdienen.",
+     "t": "KI-Ausbau lässt Microsoft zusammen mit anderen Giganten $470 Mrd. mehr verdienen.",
      "q": "Yahoo Finance",
      "u": "https://www.trefis.com/stock/msft/articles/638683/microsoft-nvidia-and-4-giants-earn-470-billion-more/2026-12-27?.tsrc=rss"
     },
     {
-     "t": "Jim Cramer sieht in-ländische Halbleiter-Nutzer als Gewinner, was Microsoft positiv stimmt.",
-     "q": "Yahoo Finance",
-     "u": "https://www.tikr.com/blog/jim-cramer-the-domestic-users-of-semiconductors-are-the-winners-thats-good-news-for-meta-and-microsoft?ref=yahoofinance&tlnk=yf-261227-v5x2xhcg&.tsrc=rss"
-    },
-    {
-     "t": "Teams-Patent wird vor Gericht verhandelt.",
+     "t": "Teams-Patent landet vor Gericht.",
      "q": "Börse Express",
      "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUS1vWFh1TERmV1ZOR0ZWTmNNOG9ydW40azhMTGpXSWtkN0JfcWNhN2t4NkNZNEctMWdjMXNrOFJzLXR0UVVWWVpGOFdVWU1LUnNXaWtDTU9mamFIM1ZBVFRqVDlMLU5ISElybVJsRkIwRnVwSF9XbEU3eTFGeTN0RTFjcEZMdjhJeW02NGdHc2IwUVJCTm1XZy1MZkNhMU9W?oc=5",
      "nur": true
+    },
+    {
+     "t": "BOTSI-Advisor stuft Microsoft von Rang 161 auf höher ein.",
+     "q": "boerse.de",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZnRjLTZrSzRSeXItY21OM1NTdWxiMTZPdTJlNEU1Sng1UjdKTDkzUlN3RU1IQW5hNkZLOC1pMzMzN1ItNmh3WTFZUTFEM1RwUmFCQUpmYzBGb3QwTmZoOFhsR2R1Xy1ucFRiSFgwRGh0bkpoN0syMW1CTnBScDlva0dJS1dMWnM5R0ZKSWl1YmxWQW16X0RxVlhLVdIBoAFBVV95cUxOZm1KLXRvQkg3Q0prOWN2c3NGbC12X0xNN2d5N1Q0R3lodGxFYkRvY1dSNkRIX1BveGRtbkV2RUlBR0x2bDRkX0JMMFZ2YVpQeW02TjU1SUl4bzM5djBPSGpIS29EX2c1SV9sRldkdWlCcEFsVHdRcUhoNUw0TkI5REZCV09vcm9vanEzV2QyNzMtbngxTTNtU1d5eUlEN05R?oc=5",
+     "nur": true
     }
    ],
-   "warum": "Azure wächst stark, aber die Aktie verliert leicht; KI-Ausbau und Halbleiter-Nachfrage geben Aufwärtspotenzial, während das Patentverfahren ein Risiko darstellt.",
-   "experten": "",
-   "achten": "Entscheidung im Teams-Patentverfahren und mögliche Zielanpassungen von Analysten.",
+   "warum": "Azure-Wachstum reicht nicht, um den Jahresbeginn-Verlust auszugleichen; der KI-Ausbau erhöht die Erträge, während rechtliche und Rating-Entwicklungen die Zukunft beeinflussen können.",
+   "prognosen": [
+    {
+     "t": "Ein Analyst erwartet einen Kursanstieg von 57 %.",
+     "q": "Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVGZXQ2pTbzhFS3h0Nmh4NkFCRzQ0SnFCMjR5M2xEczVPaWQ2NTBFemNpODFwczNWbHhRVWdFZDJwb2VpSGw2QjlCODVMeVVONWFzWWs3WXlEVzM5Q1g2TGRCTUF0dzlmMjdHLU1VUzBfUEZLakw0cmJUY0xlQktUMzNnb1hrUFJkYXVVczF4MU5XMlM3MHU5dEFuVHFJZms?oc=5",
+     "nur": true
+    },
+    {
+     "t": "Citi senkt das Kursziel wegen kurzfristiger Gegenwind-Risiken.",
+     "q": "Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZUNOTDJxdnpaaEdMYXhXSVcwLWdnTS1YdzR5RkZCOVVzS0JFTTFWU2RhNXNSOXZrNGpEWFBTVzFwODJ0dzhTbjltenNEUDkzUnBTS1ViZXNvaXlXQ2FJQXdHcW9zcGVoV3FlUndBTUtySHlBLTVEVzZhdGFzbF9ERFdpbXIzbjZlYTM3YlBlUlNncVdNbTZaWFZxeDk?oc=5",
+     "nur": true
+    },
+    {
+     "t": "Ein KI-Analyst listet Microsoft unter den Top-Aktien.",
+     "q": "Barron's",
+     "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNYlVzOWFETnRleDVMWm1hVEQ4MVV6YWFveG5xczdhYkZGT3k0UWlYR2gyUkJUOWRpclE4WElTSmMwcnVVdGJrR0RJUjBxUlpRVDVXZVlEUS05cjc5eThheXBqcVA5TmlLMGdCYjgxRGN4NE5MdGpuM21BdlZzVXd4UWFEWnlPNHlGbUY4cDZqbw?oc=5",
+     "nur": true
+    }
+   ],
+   "achten": "Ergebnisse der Azure-Investitionsausgaben im Januar und Ausgang des Teams-Patent-Verfahrens.",
    "preis": {
     "wert": 428.2,
     "am": "2026-12-23"
@@ -55,30 +76,50 @@ window.BRIEFING = {
   "US5533681012": {
    "stand": "2026-12-27",
    "trend": "auf",
-   "trendText": "Starker Aufwärtstrend nach Magnetlieferungen",
+   "trendText": "starker Aufwärtstrend",
    "aktion": "nichts",
-   "satz": "Die Aktie steigt nach ersten Magnetlieferungen an GM und steigender Nachfrage nach seltenen Erden.",
+   "satz": "Die MP Materials Aktie ist in dieser Woche um fast 20 % gestiegen, getrieben von US-China-Spannungen und ersten Magnetlieferungen an GM.",
    "passiert": [
     {
-     "t": "GM bekommt die ersten Magnete – ein Zeichen steigender Nachfrage nach MP-Materialien.",
+     "t": "MP Materials Aktie stieg fast 20 % in dieser Woche wegen US-China-Spannungen.",
+     "q": "Yahoo Finance",
+     "u": "https://www.fool.com/coverage/market-movers/2026/12/26/why-mp-materials-stock-soared-nearly-20-this-week/?.tsrc=rss"
+    },
+    {
+     "t": "GM erhält die ersten Magneten von MP Materials.",
      "q": "Börse Express",
      "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOU3hjZnN3M0tTRUxFaGhDYUcyX3lJemZnbllHZG4yVUNEaHZmUGVxbk5fVFplVEk5WUFnZTA3WUw2Q1l3ZXJ5RGJzMnl3V3pZZ21Wcm5BdXFKQnczZVZ6aHR0eGFrRWFGN2RQOXVqQWUwNE1pWTZ5WkpGVzNvcXRXbXlEa1lPbV9pamxJejJnbnYxMjhpUExVWFBtZ2VxZkhoWGc?oc=5",
      "nur": true
     },
     {
-     "t": "MP Materials Aktie stieg fast 20 % in dieser Woche, weil US-China-Spannungen die selten-Erden-Kette wieder in den Fokus rückten.",
-     "q": "Yahoo Finance",
-     "u": "https://www.fool.com/coverage/market-movers/2026/12/26/why-mp-materials-stock-soared-nearly-20-this-week/?.tsrc=rss"
-    },
-    {
-     "t": "Die Aktie fiel mehr als 5 % nach der Verlängerung des US-China-Handelspausenabkommens.",
-     "q": "Yahoo Finance",
-     "u": "https://www.tikr.com/blog/mp-materials-sank-on-the-china-truce-trumps-pledge-to-sign-the-chip-bill-could-reverse-that?ref=yahoofinance&tlnk=yf-261225-gccwrmf2&.tsrc=rss"
+     "t": "PROGNOSE: Preisziel $48,90 bis 1. Jan bei Magnetverbot, Untergrenze $110.",
+     "q": "TradingNEWS",
+     "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZGxZYVZaZUtaNmQ2TVJ3R2dERE5BQk1seWNfdHRPTFlDeUlfMEIzQUtqNjFfWXB5QXR0OWRfWXM2NjNEMWM4NmtPeFNsUWdnRnowcmMxalJ4TWp0d0hsdTYtV2t1cFNDTC1rdkI5WjRma29kYnNPRU9UWFlIejB6WFlfYXVWd2FtUWVSZmtHSFRSRmNNQ2RETzVzV0dXWm1Fa3hXOUtuNTM1Z0FjYUd1NFAwaDNhSU0?oc=5",
+     "nur": true
     }
    ],
-   "warum": "US-China-Spannungen erhöhen das Interesse an seltenen Erden, während die Verlängerung des Handelspausenabkommens die Aktie kurzfristig drückte; die ersten Magnetlieferungen an GM stärken die Nachfrage nach MP-Materials Produkten.",
-   "experten": "",
-   "achten": "Entscheidung zum Magnetverbot am 1. Jan. und weitere US-China-Handelsentwicklungen.",
+   "warum": "US-China-Handelsspannungen und die mögliche Einführung eines Magnetverbots erhöhen die Nachfrage nach heimischer Selten-Erden-Versorgung, während die Verlängerung der Handelspause kurzfristig Druck ausübte.",
+   "prognosen": [
+    {
+     "t": "TradingNEWS prognostiziert Kursziel $48,90 bis 1. Jan und Untergrenze $110.",
+     "q": "TradingNEWS",
+     "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZGxZYVZaZUtaNmQ2TVJ3R2dERE5BQk1seWNfdHRPTFlDeUlfMEIzQUtqNjFfWXB5QXR0OWRfWXM2NjNEMWM4NmtPeFNsUWdnRnowcmMxalJ4TWp0d0hsdTYtV2t1cFNDTC1rdkI5WjRma29kYnNPRU9UWFlIejB6WFlfYXVWd2FtUWVSZmtHSFRSRmNNQ2RETzVzV0dXWm1Fa3hXOUtuNTM1Z0FjYUd1NFAwaDNhSU0?oc=5",
+     "nur": true
+    },
+    {
+     "t": "Morgan Stanley sieht 60 % Aufwärtspotenzial.",
+     "q": "TIKR.com",
+     "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdS1mOERFZWpidEJKUFpqd0s5LVdYaXdZUzhXYUtlQk01a3VSeEM5OW9XNDZleTVUcG5HblNaczRKRExTRElHUkhRRkE3Z1Q5RzlXR2ZsbVFpbkp2d0NRcGZlQnRHb1NJVjNEN2RCeG5CMndfYVdCcWt2R3BEZjdzdXpaV0NpR3BvNGFoUkF3YmJpNFhJS0o0?oc=5",
+     "nur": true
+    },
+    {
+     "t": "DA Davidson behält Kaufempfehlung, senkt Kursziel auf $65.",
+     "q": "TradingView",
+     "u": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZkFmc0htd3hsLUUyZy12UFZTVlZPcEVVR29fd1I2bWo3Q3FfODBkeVNXVTMwUGhNcFVlWjdha1o5MU9TT1Z3bzFmRUpnTG8xT2JyOGIwS19XSGZlQXRCT0dFS3hTb3lhVE1UeWdiNjlFRU1UekZuMlg1R0xiWFMzeTE1OW9IdXZ6d21sdGlQX0RYS2x3V0c2VlNKSnVCdF9jckYyTUxIZndReVU5TFJ5WDFsZkpOSnFZZnRudVpkd1lwZkt0a2c1dmxJa2lQOU51MW9J?oc=5",
+     "nur": true
+    }
+   ],
+   "achten": "Entwicklung der US-China-Handelspause und mögliche Magnetverbot-Entscheidung.",
    "preis": {
     "wert": 41.6,
     "am": "2026-12-23"
@@ -97,33 +138,52 @@ window.BRIEFING = {
   },
   "IE00B4L5Y983": {
    "stand": "2026-12-27",
-   "trend": "gemischt",
-   "trendText": "Gemischte Aussichten, Unsicherheit bleibt",
+   "trend": "ab",
+   "trendText": "negative Aussichten für 2027",
    "aktion": "nichts",
-   "satz": "Der MSCI-World-ETF steht vor gemischten Aussichten, da Prognosen sowohl Kursrückgänge als auch Handelsoptimismus zeigen.",
+   "satz": "Die meisten Prognosen deuten auf einen schwierigen Start und mögliche Kursrückgänge im Jahr 2027 hin.",
    "passiert": [
     {
-     "t": "Seeking Alpha prognostiziert, dass der S&P 500 wegen Fed-Entscheidungen, SpaceX und Anthropic um 18 % fallen könnte.",
+     "t": "Prognose: Der Markt 2027 könnte durch Fed, SpaceX und Anthropic den S&P 500 um 18 % fallen lassen.",
      "q": "Seeking Alpha",
      "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZEh4T2JySGFONk1fY0tkSDdqQkRBaG1mcV9nS2JKNWw0NFlFUk9LczB4RVJocXA1bzN2bVZodnc0WkN6WVlZOVhaQ2xjSGtmd3VIdjBjbnF0WW1YRUlxMHdPd2NDMG5GMHN3NV9ySDlJMmx0SkhTVGJTY3BnOVZGb1k2eHg0RWlLT2p3aGR6NVE3b01aZlhIVXUtNHhRTmxDN2lXRy1FRXJGelhVU19FRWd1UmNfZ0dOMFEwWA?oc=5",
      "nur": true
     },
     {
-     "t": "Wall Street schloss am Heiligabend höher, getrieben von Handelsoptimismus und Gewinnen sehr großer Konzerne.",
-     "q": "Reuters",
-     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR3ZJV0FWVFd5VzAtN3EtRV8tTllKZkNSTmF5OHFMbkp4eVc5bUJLNGhLTWlzNVh1UXNXbUZsM0R3VEd2NTZ1SlNtMlZZN0FsNi11M2JyZjJoT21sZ1F0OXJTSVJ3MDE3MFd6S09fczFXa0c3dGxVeEN0bjhhYTQ2dUItczU3a0FvTUlJckFSR09GRUFIZ3J3Q2dhRk9xU1VKZnJWRjlETENIbzBCYXZlR2JPbw?oc=5",
+     "t": "Prognose: KI-Aktien wie Nvidia, Microsoft und Alphabet stehen 2027 vor neuen Prüfungen.",
+     "q": "FXEmpire",
+     "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPUk1HLVN6elNhRWY2SS1PZS00NF95dUowcHJhWVI5NkhsdGMwNDNSb0NybnYxQzBsQzN1aTNQRWI2NFBmTUpYZUdKMnRFLUFLdzZRN1NERV8tLVJDaG0zdVNwWTZQU2hlNmpGcEZnOTFIWllmTFRacFJVQmxUVkZEdVN1YjVLel9xR1ZIR29RTXg1dnZLSDRNel9CNDZLazY5ZjZaRzQ0eU96cXVUdDk3RUcyN3JwT3Ay?oc=5",
      "nur": true
     },
     {
-     "t": "Wall Street stieg, der Dollar fiel, nachdem Trump einen Chip-Einschränkungsplan unterschreiben soll.",
-     "q": "Reuters",
-     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xUTFCaXFpbEhvRjl1TjE1MGR3c2tRVm5IeFlIaVctanoxbk1rYlBsVXYtcnUyWnBwbGJrUXlVb1hmMnU5MUZ2UWlJRXl3d0lDYWFTQXNaeDVqY2d2RTlyWDAwV0Y0aDlrYUJPWHZfeWRsbGptRzJzUy1pWQ?oc=5",
+     "t": "Prognose: Ed Yardeni erwartet einen schwierigen Start 2027, sieht aber S&P 500 bei 8.500 Punkten.",
+     "q": "TradingView",
+     "u": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOR3YzQ2t6aTVXVEpjZ01hS2h5R2QxZGFZMHBGYmtUOUZHMVBLQjRKUlRHTUlBbzhRZ1ZoLTRSUEVfN2lRODdYOFcwTFlxbnVhV2hfRDB2Ynh0N1d3OGNsY09wZ2YzT0xCeWdvclY1c21tT21FaTdNbUpiSmktUkIzRW9wb05zWjh3NTlYX2ZEdTVOeGJsWFZjSjdkdTFtTmFDSkVCQzB3NDBhQ2NTNHBOSkd1eFVCOHM0bU9xZzZscGU2Znhjd1I2cVlDczJSLUtJM1prVUdCckdoR1k0bFlFT2VPUVBCOXFnNm5vTA?oc=5",
+     "nur": true
+    },
+    {
+     "t": "Prognose: Lazard sieht 2027 geringere Erwartungen für den KI-Boom und höhere Zinsen.",
+     "q": "Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS2VtSDQzQ2lvaUp4LTJxUFBiLUVHbldoRUdaZFhwcUdsdzJmVVVMWlZ0dW8tSW9aS2FKXzJOa1BJTmR0YVd4ZGVLSGlNLWZjT2tVczR6RE9WZVFMNzNNTmswc0E4REZpOUlkM2RoM21vVzRDajdHLTUzUWVDVHY1UDQ4R244bzBhMTk3TWxIbzNEZzlqUXF2d251dFg?oc=5",
      "nur": true
     }
    ],
-   "warum": "Die gemischten Prognosen von Analysten zu US-Aktien, KI-Sektor und Zinserwartungen erzeugen Unsicherheit, während aktueller Handelsoptimismus und Gewinne sehr großer Konzerne kurzfristig positiv wirken.",
-   "experten": "",
-   "achten": "Entwicklung der Fed-Zinspolitik und KI-Regulierungen beobachten.",
+   "warum": "Die meisten Prognosen weisen auf ein schwieriges Marktumfeld 2027 hin, bedingt durch höhere Zinsen und Belastungen im KI-Sektor.",
+   "prognosen": [
+    {
+     "t": "Ed Yardeni erwartet einen schwierigen Start 2027, sieht S&P 500 bei 8.500 Punkten.",
+     "q": "TradingView",
+     "u": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOR3YzQ2t6aTVXVEpjZ01hS2h5R2QxZGFZMHBGYmtUOUZHMVBLQjRKUlRHTUlBbzhRZ1ZoLTRSUEVfN2lRODdYOFcwTFlxbnVhV2hfRDB2Ynh0N1d3OGNsY09wZ2YzT0xCeWdvclY1c21tT21FaTdNbUpiSmktUkIzRW9wb05zWjh3NTlYX2ZEdTVOeGJsWFZjSjdkdTFtTmFDSkVCQzB3NDBhQ2NTNHBOSkd1eFVCOHM0bU9xZzZscGU2Znhjd1I2cVlDczJSLUtJM1prVUdCckdoR1k0bFlFT2VPUVBCOXFnNm5vTA?oc=5",
+     "nur": true
+    },
+    {
+     "t": "Lazard prognostiziert geringere KI-Boom-Erwartungen und höhere Zinsen für 2027.",
+     "q": "Yahoo Finance",
+     "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNS2VtSDQzQ2lvaUp4LTJxUFBiLUVHbldoRUdaZFhwcUdsdzJmVVVMWlZ0dW8tSW9aS2FKXzJOa1BJTmR0YVd4ZGVLSGlNLWZjT2tVczR6RE9WZVFMNzNNTmswc0E4REZpOUlkM2RoM21vVzRDajdHLTUzUWVDVHY1UDQ4R244bzBhMTk3TWxIbzNEZzlqUXF2d251dFg?oc=5",
+     "nur": true
+    }
+   ],
+   "achten": "Entwicklung der Zinsen und KI-Aktien",
    "preis": {
     "wert": 131.24,
     "am": "2026-12-23"
@@ -132,26 +192,31 @@ window.BRIEFING = {
   "BTC": {
    "stand": "2026-12-27",
    "trend": "ab",
-   "trendText": "Kurs fällt weiter",
-   "aktion": "nichts",
-   "satz": "Bitcoin ist im letzten Monat um fast 19 % gefallen, ausgelöst durch einen Quantum-Schreck, erzwungene Liquidationen und schwere Ausflüsse aus börsengehandelten Fonds.",
+   "trendText": "Kurs seit Jahresbeginn deutlich im Minus",
+   "aktion": "beobachten",
+   "satz": "Fear & Greed Index liegt bei 16 von 100 – extreme Angst.",
    "passiert": [
     {
-     "t": "Bitcoin ist im letzten Monat um fast 19 % gefallen, ausgelöst durch einen Quantum-Schreck, erzwungene Liquidationen und schwere Ausflüsse aus börsengehandelten Fonds.",
-     "q": "Yahoo Finance",
-     "u": "https://247wallst.com/investing/cryptocurrency/2026/12/27/bitcoin-is-down-nearly-19-in-a-month-why-are-ethereum-and-dogecoin-holding-up-better-than-btc/?.tsrc=rss"
-    },
-    {
-     "t": "Der Angst-&-Gier-Index liegt bei 16 von 100 – extreme Angst am Kryptomarkt.",
+     "t": "Fear & Greed Index liegt bei 16 von 100 – extreme Angst.",
      "q": "Fear & Greed Index",
      "u": "https://alternative.me/crypto/fear-and-greed-index/"
+    },
+    {
+     "t": "Fed-Protokolle und Öl- sowie Arbeitsmarktdaten könnten Bitcoin in der letzten Handelswoche 2026 bewegen.",
+     "q": "Yahoo Finance",
+     "u": "https://beincrypto.com/bitcoin-gold-stocks-events-final-week/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss"
+    },
+    {
+     "t": "Bitcoin ist im letzten Monat um fast 19 % gefallen, ausgelöst durch Quanten-Sorge, Zwangsverkäufe und schwere ETF-Abflüsse.",
+     "q": "Yahoo Finance",
+     "u": "https://247wallst.com/investing/cryptocurrency/2026/12/27/bitcoin-is-down-nearly-19-in-a-month-why-are-ethereum-and-dogecoin-holding-up-better-than-btc/?.tsrc=rss"
     }
    ],
-   "warum": "Der starke Rückgang folgt einem Quantum-Schreck, massiven Liquidationen und hohen Ausflüssen aus börsengehandelten Fonds; gleichzeitig belasten Liquiditätsengpässe und steigende Zinsen den Kurs, während die Stimmung laut Angst-&-Gier-Index extrem ängstlich ist.",
-   "experten": "",
-   "achten": "Entwicklung des Angst-&-Gier-Index und mögliche Zinsentscheidungen.",
+   "warum": "Extreme Angst, erhebliche Kursverluste im Jahresverlauf und Bedenken wegen Liquidität drücken den Markt.",
+   "prognosen": [],
+   "achten": "Beobachte die Fed-Protokolle, Liquiditätslage und Chinas Mining-Regulierung.",
    "preis": {
-    "wert": 46515.28,
+    "wert": 46387.85,
     "am": "2026-12-27"
    },
    "ziele": {
