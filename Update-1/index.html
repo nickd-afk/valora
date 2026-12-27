@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VALORA</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="VALORA">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#dbe5e8; --surface:#f8fbfb; --sunk:#e9f0f1; --ink:#0f2c35; --ink2:#48636b;
+  --line:#c5d3d6; --blau:#257de0; --good:#006c10; --bad:#b3262a; --warn:#fbb315; --action:#0f2c35; --on-action:#f8fbfb;
+  --font:"Avenir Next","Bahnschrift","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0a1d23; --surface:#122b33; --sunk:#1a3740; --ink:#e8f1f2; --ink2:#a3bac0;
+  --line:#2f4d56; --blau:#338ced; --good:#6fd072; --bad:#ff9a96; --action:#e8f1f2; --on-action:#0f2c35;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);font:400 16px/1.5 var(--font);overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0} ul{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+main:focus,#ergebnis:focus{outline:none}
+#ergebnis{scroll-margin-top:16px}
+[hidden]{display:none!important}
+.app{background:var(--surface);max-width:480px;margin:32px auto;border-radius:32px;min-height:820px;display:flex;flex-direction:column;overflow:clip}
+.kopf{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 0}
+.marke{font-size:21px;font-weight:700;letter-spacing:.09em}
+.probe{font-size:13px;background:var(--warn);color:#2b1d00;padding:3px 9px;border-radius:5px}
+main{flex:1;padding:20px 24px 36px}
+h1{font-size:27px;line-height:1.2;font-weight:600;text-wrap:balance}
+h2{font-size:18px;font-weight:600;margin:30px 0 8px}
+.klein{font-size:14px;color:var(--ink2)}
+.vor{color:var(--ink2);margin-bottom:4px}
+
+.eintrag{display:grid;grid-template-columns:40px 1fr;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:18px 0;cursor:pointer}
+.eintrag:hover .name{text-decoration:underline;text-underline-offset:3px}
+.liste{margin-top:24px;border-bottom:1px solid var(--line)}
+.name{font-size:18px;font-weight:600;line-height:1.3}
+.eintrag span{display:block}
+.pfeil{width:40px;height:40px;border-radius:50%;background:var(--sunk);display:grid!important;place-items:center}
+.pfeil svg{stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.auf{color:var(--good)} .ab{color:var(--bad)} .gemischt,.offen{color:var(--ink)}
+.aktion{display:inline-block!important;font-size:14px;font-weight:600;margin-top:8px;padding:2px 9px;border-radius:5px;background:var(--sunk)}
+.aktion.beobachten{background:var(--warn);color:#2b1d00}
+
+.news li{padding:12px 0;border-top:1px solid var(--line)}
+.news li:last-child{border-bottom:1px solid var(--line)}
+.quelle{font-size:14px;color:var(--ink2);display:block;margin-top:2px}
+.kasten{background:var(--sunk);border-radius:14px;padding:18px;margin-top:30px}
+.kasten h2{margin-top:0}
+.gross{font-size:32px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.minus{color:var(--bad)} .plus{color:var(--good)}
+.skala{display:block;width:100%;height:auto;margin:18px 0 6px;font-family:var(--font)}
+.urteil li{padding:10px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+ol{margin:0;padding-left:22px} ol li{margin-top:8px}
+
+form{display:grid;gap:14px}
+.reihe{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feld{display:grid;gap:5px;font-size:14px;color:var(--ink2);align-content:end}
+.feld input,.feld select{width:100%;min-height:48px;border:1px solid var(--ink2);border-radius:9px;background:var(--surface);color:var(--ink);padding:8px 12px;font-size:16px}
+.feld input[aria-invalid=true]{border:2px solid var(--bad)}
+.knopf{min-height:48px;border-radius:12px;border:0;background:var(--action);color:var(--on-action);font-weight:600;padding:10px 18px;cursor:pointer}
+.knopf.still{background:none;color:var(--ink);border:1px solid var(--ink2)}
+.zurueck{background:none;border:0;padding:8px 0;margin:-8px 0 8px;cursor:pointer;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.meldung{min-height:24px;font-size:15px}
+.sperre{background:linear-gradient(#17414e,#0f2c35 60%,#55402f);color:#fff;border-radius:28px;padding:44px 14px 150px;margin-top:18px;text-align:center}
+.uhr{font-size:76px;line-height:1;font-weight:500}
+.push{margin-top:44px;background:#eef4f5;color:#0f2c35;border-radius:20px;padding:13px 14px;text-align:left;display:grid;grid-template-columns:38px 1fr;gap:11px;font-size:15px;line-height:1.35}
+.push i{width:38px;height:38px;border-radius:9px;background:#0f2c35;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(10px + env(safe-area-inset-bottom))}
+nav button{border:0;background:none;min-height:54px;cursor:pointer;color:var(--ink2);font-size:13px;display:grid;justify-items:center;align-content:center;gap:3px;border-radius:10px}
+nav button[aria-current=page]{color:var(--ink);font-weight:700}
+nav svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page] svg{stroke-width:2.6}
+@media (max-width:560px){.app{margin:0;border-radius:0;min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="kopf"><span class="marke">VALORA</span><span class="probe" id="probe" hidden>Probeversion</span></header>
+  <main id="inhalt" tabindex="-1"></main>
+  <nav aria-label="Hauptmenü">
+    <button data-gehe="briefing"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>Briefing</button>
+    <button data-gehe="positionen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Hinzufügen</button>
+    <button data-gehe="meldung"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg>7 Uhr</button>
+  </nav>
+</div>
+
+<script>document.write('<script src="briefing.js?'+Date.now()+'"><\/script>')</script>
+<script>
+"use strict";
+const B = window.BRIEFING || null;
+
+/* ---------- Bekannte Wertpapiere (ISIN und Name über OpenFIGI geprüft, 27.12.2026) ---------- */
+const BEKANNT = {
+US5533681012:["MP Materials","Aktie"],US5949181045:["Microsoft","Aktie"],IE00B4L5Y983:["iShares Core MSCI World","ETF"],
+US0378331005:["Apple","Aktie"],US67066G1040:["Nvidia","Aktie"],US0231351067:["Amazon","Aktie"],US02079K3059:["Alphabet (Google) A","Aktie"],
+US30303M1027:["Meta (Facebook)","Aktie"],US88160R1014:["Tesla","Aktie"],US11135F1012:["Broadcom","Aktie"],US0079031078:["AMD","Aktie"],
+US64110L1061:["Netflix","Aktie"],US69608A1088:["Palantir","Aktie"],US0846707026:["Berkshire Hathaway B","Aktie"],US1912161007:["Coca-Cola","Aktie"],
+US7427181091:["Procter & Gamble","Aktie"],US4781601046:["Johnson & Johnson","Aktie"],US5801351017:["McDonald's","Aktie"],US2546871060:["Disney","Aktie"],
+US19260Q1076:["Coinbase","Aktie"],US0970231058:["Boeing","Aktie"],US91332U1016:["Unity Software","Aktie"],US90353T1007:["Uber","Aktie"],
+US7710491033:["Roblox","Aktie"],US83406F1021:["SoFi","Aktie"],CA82509L1076:["Shopify","Aktie"],
+DE0007164600:["SAP","Aktie"],DE0007236101:["Siemens","Aktie"],DE0008404005:["Allianz","Aktie"],DE0005557508:["Deutsche Telekom","Aktie"],
+DE0007030009:["Rheinmetall","Aktie"],DE000BASF111:["BASF","Aktie"],DE000BAY0017:["Bayer","Aktie"],DE0007100000:["Mercedes-Benz","Aktie"],
+DE0005190003:["BMW","Aktie"],DE0007664039:["Volkswagen Vorzug","Aktie"],DE0005140008:["Deutsche Bank","Aktie"],DE000ENER6Y0:["Siemens Energy","Aktie"],
+DE0008430026:["Münchener Rück","Aktie"],NL0010273215:["ASML","Aktie"],FR0000121014:["LVMH","Aktie"],DK0062498333:["Novo Nordisk B","Aktie"],
+IE00BK5BQT80:["Vanguard FTSE All-World (thesaurierend)","ETF"],IE00B3RBWM25:["Vanguard FTSE All-World (ausschüttend)","ETF"],
+IE00B5BMR087:["iShares Core S&P 500","ETF"],IE00B3XXRP09:["Vanguard S&P 500","ETF"],IE00B53SZB19:["iShares Nasdaq 100","ETF"],
+IE00BKM4GZ66:["iShares Core Emerging Markets IMI","ETF"],IE00B4L5YC18:["iShares MSCI Emerging Markets","ETF"],
+LU0274208692:["Xtrackers MSCI World Swap","ETF"],IE00B1XNHC34:["iShares Global Clean Energy","ETF"],IE00BYZK4552:["iShares Automation & Robotics","ETF"]
+};
+
+/* ---------- Speichern: nur in diesem Browser ---------- */
+const SCHLUESSEL="valora-2";
+const START=[
+  {id:"US5949181045",name:"Microsoft",art:"Aktie"},{id:"US5533681012",name:"MP Materials",art:"Aktie"},
+  {id:"IE00B4L5Y983",name:"iShares Core MSCI World",art:"ETF"},{id:"BTC",name:"Bitcoin",art:"Krypto"}];
+function laden(){
+  try{
+    const g=JSON.parse(localStorage.getItem(SCHLUESSEL));
+    if(Array.isArray(g)) return g.filter(p=>p&&typeof p.id==="string"&&typeof p.name==="string");
+  }catch{}
+  return START.map(p=>({...p}));
+}
+function speichern(){ try{localStorage.setItem(SCHLUESSEL,JSON.stringify(liste));return true}catch{return false} }
+const start0=Date.now();
+let liste=laden(), ort="briefing", offen=null;
+
+/* ---------- Helfer ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/ (?=[$%€](?![\w]))/g,"\u00a0");
+const euro=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:n>=10000?0:2,minimumFractionDigits:n>=10000?0:2});
+const rund=(l,n)=>l.etwa&&Math.abs(n)>=1?Math.round(n).toLocaleString("de-DE")+" %":pro(n);
+const pro=n=>n.toLocaleString("de-DE",{maximumFractionDigits:1})+" %";
+const roh=n=>n==null?"":String(n).replace(".",",");
+const datum=B?new Date(B.datum+"T12:00").toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"}):"";
+const tag=d=>new Date(d+"T12:00").toLocaleDateString("de-DE",{day:"numeric",month:"numeric",year:"numeric"});
+const heuteIso=()=>new Date().toLocaleDateString("sv-SE");
+const alter=()=>Math.round((new Date(heuteIso()+"T12:00")-new Date(B.datum+"T12:00"))/864e5);
+const iso=d=>/^\d+\.\d+\.\d{4}$/.test(d)?d.split(".").reverse().map(x=>x.padStart(2,"0")).join("-"):"";
+const infos=id=>B?.positionen[id]||null;
+const inEuro=d=>d*B.dollarInEuro;
+const PFEIL={auf:["Trend positiv","M5 17L17 6M9 6h8v8"],ab:["Trend negativ","M5 6l12 11M9 17h8V9"],gemischt:["Trend gemischt","M3 14l5-7 5 9 6-9"],offen:["Noch kein Briefing","M6 12h.01M12 12h.01M18 12h.01"]};
+const pfeil=t=>`<span class="pfeil ${t}"><svg width="22" height="22" viewBox="0 0 22 22" role="img" aria-label="${PFEIL[t][0]}"><path d="${PFEIL[t][1]}"/></svg></span>`;
+const AKTION={nichts:"Nichts zu tun",beobachten:"Beobachten",ansehen:"Genauer ansehen"};
+
+/* ---------- Briefing ---------- */
+function seiteBriefing(){
+  if(!B) return `<h1>Das Briefing fehlt</h1><p style="margin-top:8px">Die Datei „briefing.js“ muss im selben Ordner liegen wie VALORA.html.</p>`;
+  if(!liste.length) return `<h1>Noch keine Positionen</h1><p style="margin:8px 0 18px">Füge eine Aktie oder einen ETF über die ISIN hinzu.</p><button class="knopf" data-gehe="positionen">Position hinzufügen</button>`;
+  return `<p class="vor">Briefing für ${datum}</p><h1>${esc(B.kurz)}</h1>${alter()>=1?`<p style="margin-top:10px"><span class="aktion beobachten" style="margin:0 6px 0 0">Nicht aktuell</span>Dieses Briefing ist ${alter()===1?"einen Tag":alter()+" Tage"} alt.</p>`:""}
+  <div class="liste">${liste.map(p=>{
+    const i=infos(p.id), l=lage(p);
+    return `<button class="eintrag" data-offen="${esc(p.id)}">${pfeil(i?i.trend:"offen")}<span><span class="name">${esc(p.name)}</span>
+      <span>${i?esc(i.satz):"Noch keine Auswertung vorhanden."}</span>
+      ${l?`<span class="klein">${l.prozent<0?`Du bist ${l.etwa}<b class="minus">${rund(l,-l.prozent)} im Minus</b>`:`Du bist ${l.etwa}<b class="plus">${rund(l,l.prozent)} im Plus</b>`}, Kurs vom ${tag(l.am)}</span>`:""}
+      ${i?`<span class="aktion ${i.aktion}">${AKTION[i.aktion]}</span>`:""}</span></button>`}).join("")}</div>
+  ${liste.every(p=>p.kauf>0)?"":`<div class="kasten"><p>Bei mindestens einer Position fehlt der Kaufpreis. Lies deine CSV-Datei ein, dann siehst du hier Plus und Minus.</p><button class="knopf" data-gehe="positionen" style="margin-top:12px">CSV-Datei einlesen</button></div>`}
+  ${liste.some(p=>lage(p)?.etwa)?`<p class="klein" style="margin-top:16px">„Etwa“ heißt: mit dem letzten Börsenkurs geschätzt. Genau ist der Wert bei Trade Republic.</p>`:""}
+  <p class="klein" style="margin-top:16px">VALORA fasst zusammen, was andere berichten und erwarten. Das ist keine Anlageberatung.</p>`;
+}
+
+/* ---------- Eine Position ---------- */
+function lage(p){
+  // Der neuere Wert gilt: eingetragener Prozentwert aus Trade Republic oder Schätzung mit dem letzten Börsenkurs
+  if(!(p.kauf>0)) return null;
+  const preis=infos(p.id)?.preis, tr=p.tr&&Number.isFinite(p.tr.prozent)&&p.tr.prozent>-100?p.tr:null, trAm=tr?iso(tr.am):"";
+  const fertig=(f,mehr)=>({kauf:p.kauf,kurs:p.kauf*f,prozent:(f-1)*100,noetig:(1/f-1)*100,...mehr});
+  if(tr&&!(preis&&preis.am>trAm)) return {...fertig(1+tr.prozent/100,{etwa:"",am:trAm}),prozent:tr.prozent};
+  return preis?.wert>0?fertig(preis.wert/p.kauf,{etwa:"etwa ",am:preis.am}):null;
+}
+function seitePosition(p){
+  const i=infos(p.id);
+  return `<button class="zurueck" data-gehe="briefing">Zurück zum Briefing</button>
+  <h1>${esc(p.name)}</h1><p class="klein">${esc(p.art)}${isinOk(p.id)?", ISIN "+esc(p.id):""}</p>
+  ${i?`<div style="display:flex;gap:12px;align-items:center;margin-top:16px">${pfeil(i.trend)}<strong>${esc(i.trendText)}</strong></div>${i.stand&&i.stand!==B.datum?`<p class="klein" style="margin-top:8px">Diese Auswertung ist vom ${tag(i.stand)}. Eine neuere hat heute nicht geklappt.</p>`:""}
+  <h2>Was ist passiert?</h2>
+  ${i.passiert.length?"":"<p>Keine wichtigen Neuigkeiten.</p>"}<ul class="news">${i.passiert.map(n=>`<li>${esc(n.t)}<span class="quelle"><a href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${esc(n.q)}</a>${n.nur?" (nur Überschrift gelesen)":""}</span></li>`).join("")}</ul>
+  ${i.warum?`<h2>Was steckt dahinter?</h2><p>${esc(i.warum)}</p>`:""}
+  <h2>Was erwarten Fachleute?</h2><p>${esc(i.experten||"In den aktuellen Meldungen steht dazu nichts.")}</p>${i.expertenQuelle?`<span class="quelle"><a href="${esc(i.expertenQuelle.u)}" target="_blank" rel="noopener noreferrer">${esc(i.expertenQuelle.q)}</a></span>`:""}
+  <h2>Handlungsbedarf</h2><p><span class="aktion ${i.aktion}" style="margin:0 6px 0 0">${AKTION[i.aktion]}</span>${i.achten?`Achte auf: ${esc(i.achten)}`:""}</p>`
+  :`<p style="margin-top:16px">Diese Position ist noch nicht im Morgenbriefing eingetragen, deshalb fehlt die Auswertung. Den Verlust kannst du unten trotzdem ausrechnen.</p>`}
+  <section class="kasten" id="verlust">${verlust(p)}</section>
+  <button class="knopf still" id="weg" style="margin-top:26px">${esc(p.name)} entfernen</button>`;
+}
+function verlust(p){
+  const i=infos(p.id), l=lage(p);
+  return `<h2>Kann ich meinen Verlust aufholen?</h2>
+  <form id="rechner" novalidate>
+    <label class="feld">Kaufpreis pro Stück (€)<input name="kauf" inputmode="decimal" autocomplete="off" value="${roh(p.kauf)}"></label>
+    <div class="reihe"><label class="feld">Bei Trade Republic bist du<select name="richtung"><option value="-1">im Minus</option><option value="1"${p.tr?.prozent>=0?" selected":""}>im Plus</option></select></label>
+    <label class="feld">Prozent (%)<input name="prozent" inputmode="decimal" autocomplete="off" value="${p.tr&&!lage(p)?.etwa?roh(Math.abs(p.tr.prozent)):""}"></label></div>
+    <p class="klein">${p.tr?`Zuletzt eingetragen am ${esc(p.tr.am)}. `:""}Für einen genauen Wert trage den Prozentwert aus Trade Republic ein. Du findest ihn dort auf der Seite der Position. Achte darauf, dass dort „Seit Kauf“ gemeint ist und nicht der heutige Tag.</p>
+    <button class="knopf">Auswerten</button><p class="meldung" role="status"></p></form>
+  ${l?auswertung(p,l,i):""}`;
+}
+function auswertung(p,l,i){
+  const z=i?.ziele&&{tief:inEuro(i.ziele.tief),mitte:i.ziele.mitte?inEuro(i.ziele.mitte):null,hoch:inEuro(i.ziele.hoch),text:i.ziele.text,am:i.zieleAm};
+  const j=i?.jahr&&{tief:inEuro(i.jahr.tief),hoch:inEuro(i.jahr.hoch)};
+  if(l.prozent>=0) return `<div id="ergebnis" tabindex="-1"><p class="gross plus">${l.etwa&&"Etwa "}${rund(l,l.prozent)} im Plus</p>${l.etwa?`<p class="klein">Geschätzt mit dem Kurs vom ${tag(l.am)}.</p>`:""}<p style="margin-top:6px">Du hast hier keinen Verlust aufzuholen.</p>${z?skala(l,z,j):""}</div>`;
+  const punkte=[];
+  if(z){
+    if(l.kauf<=z.tief) punkte.push(z.mitte?"<b>Dafür spricht:</b> Selbst das niedrigste Kursziel der Analysten liegt über deinem Kaufpreis.":"<b>Dafür spricht:</b> Alle hier gezeigten Prognosen liegen über deinem Kaufpreis. Einzelne Fachleute sind deutlich pessimistischer.");
+    else if(z.mitte&&l.kauf<=z.mitte) punkte.push("<b>Dafür spricht:</b> Das durchschnittliche Kursziel liegt über deinem Kaufpreis. Einzelne Analysten sind aber vorsichtiger.");
+    else if(l.kauf<=z.hoch) punkte.push(z.mitte?"<b>Eher schwierig:</b> Nur die optimistischeren Analysten sehen den Kurs über deinem Kaufpreis. Der Durchschnitt liegt darunter.":"<b>Unklar:</b> Nur ein Teil der Prognosen liegt über deinem Kaufpreis.");
+    else punkte.push(`<b>Dagegen spricht:</b> ${z.mitte?"Keiner der Analysten":"Keine dieser Prognosen"} sieht den Kurs in absehbarer Zeit bei deinem Kaufpreis.`);
+  } else punkte.push(p.art==="ETF"?"Für ETFs gibt es keine Kursziele wie bei Aktien. Breit gestreute Welt-ETFs haben Verluste in der Vergangenheit meist wieder aufgeholt, das konnte aber viele Jahre dauern.":"Für diese Position liegen noch keine Kursziele vor.");
+  if(j) punkte.push(l.kauf<=j.hoch?"In den letzten zwölf Monaten stand der Kurs schon einmal so hoch wie dein Kaufpreis.":"In den letzten zwölf Monaten hat der Kurs deinen Kaufpreis nie erreicht.");
+  if(z) punkte.push((z.mitte?"Kursziele":"Prognosen")+" sind Schätzungen, oft zu optimistisch, und können sich schnell ändern.");
+  return `<div id="ergebnis" tabindex="-1"><p class="gross minus">${l.etwa&&"Etwa "}${rund(l,-l.prozent)} im Minus</p>${l.etwa?`<p class="klein">Geschätzt mit dem Kurs vom ${tag(l.am)}.</p>`:""}
+  <p style="margin-top:6px">Um deinen Kaufpreis wieder zu erreichen, muss der Kurs um ${l.etwa}<b>${rund(l,l.noetig)}</b> steigen.</p>
+  ${z?skala(l,z,j):""}
+  <ul class="urteil" style="margin-top:14px">${punkte.map(t=>`<li>${t}</li>`).join("")}</ul>
+  <h2 style="margin-top:20px">Bevor du entscheidest</h2>
+  <ol><li>Gilt der Grund noch, aus dem du gekauft hast?</li><li>Würdest du heute zu diesem Kurs neu kaufen? Wenn nein, warum behältst du die Position?</li><li>Brauchst du das Geld in den nächsten Jahren?</li></ol>
+  <p class="klein" style="margin-top:12px">Der Kurs kennt deinen Kaufpreis nicht. Nachkaufen senkt zwar den Durchschnittspreis, erhöht aber auch dein Risiko.</p></div>`;
+}
+// Zeigt Kurs und Kaufpreis im Vergleich zu Jahresspanne und Prognosen
+function skala(l,z,j){
+  const alle=[l.kauf,l.kurs,z.tief,z.hoch,...(j?[j.tief,j.hoch]:[])], a=Math.min(...alle), b=Math.max(...alle), r=(b-a)*.06||1;
+  const x=v=>20+(v-a+r)/(b-a+2*r)*360, f=n=>euro(n).replace(/,\d\d(?=\s)/,"");
+  const anker=v=>x(v)<95?"start":x(v)>305?"end":"middle", tx=v=>x(v)<95?x(v)-4:x(v)>305?x(v)+4:x(v);
+  const band=(y,t,v,h,titel,m)=>`<text x="20" y="${y}" font-size="13" fill="var(--ink2)">${titel}</text>
+    <rect x="${x(v)}" y="${y+9}" width="${Math.max(4,x(h)-x(v))}" height="12" rx="4" fill="${t}"/>
+    ${m?`<circle cx="${x(m)}" cy="${y+15}" r="7" fill="var(--blau)" stroke="var(--sunk)" stroke-width="2"/>`:""}
+    <text x="20" y="${y+38}" font-size="13" fill="var(--ink)">${f(v)} bis ${f(h)}${m?`, Durchschnitt ${f(m)}`:""}</text>`;
+  const h=j?212:146;
+  return `<svg class="skala" viewBox="0 0 400 ${h}" role="img" aria-label="Kaufpreis ${euro(l.kauf)}, Kurs ${euro(l.kurs)}, ${esc(z.text)}: ${euro(z.tief)} bis ${euro(z.hoch)}">
+    ${band(74,"color-mix(in srgb,var(--blau) 45%,var(--sunk))",z.tief,z.hoch,esc(z.text),z.mitte)}
+    ${j?band(140,"var(--ink2)",j.tief,j.hoch,"Kurs in den letzten zwölf Monaten"):""}
+    ${[[74,l.kauf,"5 4",18],[74,l.kurs,"",40]].map(([y,v,d,o])=>[`M${x(v)} ${o}V56`,`M${x(v)} ${y+5}v20`,j?`M${x(v)} 145v20`:""].map(w=>w?`<path d="${w}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="${d}"/>`:"").join("")).join("")}
+    <text x="${tx(l.kauf)}" y="14" text-anchor="${anker(l.kauf)}" font-size="13" font-weight="600" stroke="var(--sunk)" stroke-width="5" paint-order="stroke" fill="var(--ink)">Kaufpreis ${euro(l.kauf)}</text>
+    <text x="${tx(l.kurs)}" y="36" text-anchor="${anker(l.kurs)}" font-size="13" font-weight="600" stroke="var(--sunk)" stroke-width="5" paint-order="stroke" fill="var(--ink)">Kurs etwa ${euro(l.kurs)}</text>
+  </svg><p class="klein">Durchgezogene Linie: Kurs. Gestrichelte Linie: dein Kaufpreis. ${z.am?`Prognosen vom ${tag(z.am)}. `:""}Dollar-Werte in Euro umgerechnet.</p>`;
+}
+
+/* ---------- Hinzufügen ---------- */
+function isinOk(s){
+  if(!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(s)) return false;
+  const z=[...s].map(c=>parseInt(c,36)).join(""); let sum=0;
+  [...z].reverse().forEach((c,i)=>{let n=+c; if(i%2){n*=2; if(n>9)n-=9} sum+=n});
+  return sum%10===0;
+}
+const reinigen=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,"");
+function seitePositionen(){
+  return `<h1>Positionen hinzufügen</h1>${seiteImport()}<h2>Einzeln über die ISIN</h2><p style="margin:0 0 18px">Die ISIN hat zwölf Zeichen. Du findest sie bei Trade Republic auf der Seite der Aktie oder des ETF.</p>
+  <form id="neu" novalidate>
+    <label class="feld">ISIN<input name="isin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="z. B. DE0007164600"></label>
+    <p id="fund" role="status"></p>
+    <div id="mehr" class="reihe" hidden><label class="feld">Name<input name="name" maxlength="60" autocomplete="off"></label>
+      <label class="feld">Art<select name="art"><option>Aktie</option><option>ETF</option></select></label></div>
+    <label class="feld">Kaufpreis pro Stück in Euro (freiwillig)<input name="kauf" inputmode="decimal" autocomplete="off"></label>
+    <button class="knopf">Hinzufügen</button><p class="meldung" role="status"></p></form>
+  <h2>Deine Positionen</h2>
+  ${liste.length?`<ul class="news">${liste.map(p=>`<li><b>${esc(p.name)}</b><span class="quelle">${esc(p.art)}${isinOk(p.id)?", "+esc(p.id):""}</span></li>`).join("")}</ul>`:"<p>Noch keine Positionen.</p>"}
+  <p class="klein" style="margin-top:14px">Zum Entfernen die Position im Briefing öffnen. Alle Angaben bleiben in diesem Browser.</p>`;
+}
+
+/* ---------- CSV von Trade Republic (wird nur auf diesem Gerät gelesen) ---------- */
+function csvZeilen(text){
+  text=text.replace(/^\uFEFF/,""); const kopf=text.slice(0,(text+"\n").indexOf("\n"));
+  const tr=kopf.split(";").length>kopf.split(",").length?";":",", aus=[]; let z=[], f="", inQ=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQ){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else inQ=false } else f+=c }
+    else if(c==='"') inQ=true;
+    else if(c===tr){z.push(f);f=""}
+    else if(c==="\n"){z.push(f.replace(/\r$/,""));f="";aus.push(z);z=[]}
+    else f+=c;
+  }
+  if(f||z.length){z.push(f);aus.push(z)}
+  return aus;
+}
+function csvZahl(t){ t=(t||"").trim(); if(!t) return null; if(/^-?\d+,\d+$/.test(t)) t=t.replace(",","."); return /^-?\d+(\.\d+)?$/.test(t)?Number(t):NaN }
+const ARTEN={STOCK:"Aktie",FUND:"ETF",ETF:"ETF",CRYPTO:"Krypto",BOND:"Anleihe"};
+// Rechnet aus allen Käufen und Verkäufen den heutigen Bestand; zuerst Gekauftes gilt als zuerst verkauft
+function csvAuswerten(text){
+  const zeilen=csvZeilen(text), kopf=(zeilen.shift()||[]).map(k=>k.trim().toLowerCase()), sp=n=>kopf.indexOf(n);
+  if(["date","category","type","name","symbol","shares","price"].some(n=>sp(n)<0)) throw new Error("Das ist nicht der Transaktionsexport von Trade Republic. Bitte die CSV-Datei auswählen, nicht das PDF.");
+  const hol=(z,n)=>(z[sp(n)]||"").trim(), papiere=new Map();
+  const daten=zeilen.map((z,nr)=>({z,nr,wann:(sp("datetime")>=0&&hol(z,"datetime"))||hol(z,"date")})).sort((a,b)=>a.wann<b.wann?-1:a.wann>b.wann?1:a.nr-b.nr);
+  for(const {z} of daten){
+    const kat=hol(z,"category").toUpperCase(), typ=hol(z,"type").toUpperCase(), id=hol(z,"symbol").toUpperCase();
+    if(!id||!["TRADING","CORPORATE_ACTION","DELIVERY"].includes(kat)) continue;
+    const n=csvZahl(hol(z,"shares")), preis=csvZahl(hol(z,"price"));
+    if(!papiere.has(id)) papiere.set(id,{id,name:hol(z,"name")||id,art:"",lose:[],hinweis:""});
+    const p=papiere.get(id); p.art=p.art||ARTEN[hol(z,"asset_class").toUpperCase()]||"";
+    if(Number.isNaN(n)||Number.isNaN(preis)){p.hinweis="Eine Zeile war nicht lesbar.";continue}
+    if(kat==="CORPORATE_ACTION") p.hinweis="Hier gab es eine Sonderbuchung, zum Beispiel einen Aktiensplit.";
+    if(!n) continue;
+    const storno=typ.includes("CANCEL"), raus=typ==="SELL"||typ==="BUY_CANCELLED"||(n<0&&typ!=="SELL_CANCELLED");
+    let menge=Math.abs(n);
+    if(storno) p.hinweis="Hier wurde ein Auftrag storniert.";
+    if(!raus){
+      if(preis==null&&!p.hinweis) p.hinweis="Bei einer Einbuchung fehlt der Kaufpreis.";
+      p.lose.push({menge,preis:preis==null?0:Math.abs(preis)}); continue;
+    }
+    if(typ==="BUY_CANCELLED"){ const i=p.lose.findLastIndex(l=>Math.abs(l.menge-menge)<1e-6); if(i>=0){p.lose.splice(i,1);continue} }
+    while(menge>1e-9&&p.lose.length){ const l=p.lose[0], m=Math.min(l.menge,menge); l.menge-=m; menge-=m; if(l.menge<1e-9) p.lose.shift() }
+    if(menge>1e-6) p.hinweis="Es fehlen ältere Käufe. Exportiere bitte ab der Kontoeröffnung.";
+  }
+  if(!papiere.size) throw new Error("In der Datei stehen keine Käufe. Wähle beim Export den Zeitraum ab der Kontoeröffnung.");
+  return [...papiere.values()].map(p=>{
+    const stueck=p.lose.reduce((a,l)=>a+l.menge,0), wert=p.lose.reduce((a,l)=>a+l.menge*l.preis,0), b=BEKANNT[p.id];
+    return {id:p.id,name:b?b[0]:p.id==="BTC"?"Bitcoin":p.name.slice(0,60),art:b?b[1]:p.art||"Wertpapier",stueck,kauf:stueck>0?+(wert/stueck).toPrecision(8):0,hinweis:p.hinweis};
+  }).filter(p=>p.stueck>1e-6);
+}
+let gefunden=null;
+function seiteImport(){
+  return `<section class="kasten" style="margin-top:18px"><h2>Aus Trade Republic übernehmen</h2>
+  <p>Übernimm alle Positionen mit Kaufpreis auf einmal.</p>
+  <details style="margin:12px 0"><summary>So bekommst du die Datei</summary><ol>
+    <li>Öffne die Trade-Republic-App und tippe oben auf dein Profil.</li><li>Tippe auf „Kontoauszüge“ und dann auf „Transaktionsexport“.</li>
+    <li>Tippe auf „Teilen“ und wähle den Zeitraum ab deiner Kontoeröffnung bis heute.</li><li>Tippe auf „Erstellen“ und sichere die Datei mit „In Dateien sichern“.</li></ol></details>
+  <label class="feld">CSV-Datei auswählen<input type="file" id="csv" accept=".csv,text/csv,text/comma-separated-values,application/csv,text/plain" style="padding:10px"></label>
+  <p class="klein" style="margin-top:8px">Die Datei bleibt auf diesem Gerät. VALORA liest nur Käufe und Verkäufe, keine Kartenzahlungen oder Überweisungen.</p>
+  <div id="vorschau" role="status"></div></section>`;
+}
+function vorschau(){
+  const v=document.getElementById("vorschau");
+  if(!gefunden.length){v.innerHTML=`<p style="margin-top:14px">Laut Datei besitzt du gerade keine Positionen.</p>`;return}
+  v.innerHTML=`<h2 style="margin-top:20px">${gefunden.length===1?"1 Position":gefunden.length+" Positionen"} gefunden</h2><ul class="news">${gefunden.map(p=>`<li><b>${esc(p.name)}</b>
+    <span class="quelle">${p.stueck.toLocaleString("de-DE",{maximumFractionDigits:6})} Stück, ${p.kauf>0?`Kaufpreis im Schnitt ${euro(p.kauf)}`:"Kaufpreis unbekannt"}</span>${p.hinweis?`<span class="quelle"><b>Bitte prüfen:</b> ${esc(p.hinweis)}</span>`:""}</li>`).join("")}</ul>
+  <p class="klein" style="margin:12px 0">Ohne Gebühren gerechnet. Vergleiche die Werte kurz mit Trade Republic, sie können leicht abweichen. Bereits eingetragene Kaufpreise werden ersetzt.</p>
+  <button class="knopf" id="uebernehmen">Übernehmen</button>`;
+  document.getElementById("uebernehmen").onclick=()=>{
+    for(const g of gefunden){
+      const alt=liste.find(x=>x.id===g.id);
+      if(alt){ if(g.kauf>0&&g.kauf!==alt.kauf){alt.kauf=g.kauf;delete alt.tr} } else liste.push({id:g.id,name:g.name,art:g.art,...(g.kauf>0?{kauf:g.kauf}:{})});
+    }
+    const fehlt=liste.filter(x=>!gefunden.some(g=>g.id===x.id)).map(x=>x.name), ok=speichern(); gefunden=null; zeichne();
+    const w=document.getElementById("vorschau");
+    w.innerHTML=`<p style="margin-top:14px"><b>${ok?"Übernommen.":esc(NICHT)}</b>${fehlt.length?` Nicht in der Datei, aber noch in VALORA: ${esc(fehlt.join(", "))}.`:""}</p><button class="knopf still" data-gehe="briefing" style="margin-top:12px">Zum Briefing</button>`;
+  };
+}
+function verbindeImport(){
+  const c=document.getElementById("csv"); if(!c) return;
+  c.onchange=async()=>{
+    const d=c.files[0], v=document.getElementById("vorschau"); if(!d) return;
+    try{ if(d.size>2e7) throw new Error("Die Datei ist zu groß."); gefunden=csvAuswerten(await d.text()); vorschau(); }
+    catch(e){ gefunden=null; v.innerHTML=`<p class="minus" style="margin-top:14px">${esc(e.message||"Die Datei konnte nicht gelesen werden.")}</p>`; }
+    c.value="";
+  };
+}
+
+/* ---------- 7 Uhr ---------- */
+function seiteMeldung(){
+  const auf=liste.filter(p=>infos(p.id)&&infos(p.id).aktion!=="nichts");
+  const kopf=!auf.length?"Heute nichts zu tun":auf.length===1?`${auf[0].name} beobachten`:`${auf.length} Positionen beobachten`;
+  const text=auf.length?`${auf[0].name}: ${infos(auf[0].id).satz}`:"Bei deinen Positionen gibt es nichts Dringendes.";
+  return `<h1>So meldet sich VALORA morgens</h1><p class="klein" style="margin-top:6px">Vorschau. Echte Meldungen kommen erst, wenn VALORA online ist.</p>
+  <div class="sperre"><p>${datum}</p><p class="uhr">7:00</p><div class="push"><i>V</i><div><strong>${esc(kopf)}</strong><br>${esc(text)}</div></div></div>`;
+}
+
+/* ---------- Eingaben prüfen ---------- */
+function lies(input,pflicht=true,nullOk=false){
+  let t=input.value.trim().replace(/[\s€%]/g,""), fehler="", n=null;
+  if(!t){ if(pflicht) fehler="Bitte beide Felder ausfüllen."; }
+  else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) fehler="Bitte ohne Tausenderpunkt schreiben, zum Beispiel 1234,50.";
+  else{
+    if(t.includes(",")) t=t.replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");
+    n=/^\d+(\.\d+)?$/.test(t)?Number(t):NaN;
+    if(!((n>0||nullOk&&n===0)&&n<1e9)) fehler="Bitte eine Zahl größer als 0 eingeben, zum Beispiel 45,20.";
+  }
+  input.setAttribute("aria-invalid",!!fehler); return {n,fehler,input};
+}
+function sage(form,text,schlecht){const m=form.querySelector(".meldung");m.textContent=text;m.className="meldung "+(schlecht?"minus":"plus")}
+const NICHT="Übernommen, aber dieser Browser speichert nichts dauerhaft.";
+
+function verbinde(){
+  const r=document.getElementById("rechner"), p=liste.find(x=>x.id===offen);
+  if(r) r.onsubmit=e=>{
+    e.preventDefault();
+    const a=lies(r.kauf), k=lies(r.prozent,true,true), f=[a,k].find(x=>x.fehler);
+    if(f){sage(r,f.fehler,true);f.input.focus();return}
+    const minus=r.richtung.value==="-1";
+    if(minus&&k.n>=100){r.prozent.setAttribute("aria-invalid",true);sage(r,"Ein Minus muss kleiner als 100 % sein.",true);r.prozent.focus();return}
+    p.kauf=a.n; delete p.kurs; delete p.am; p.tr={prozent:minus?-k.n:k.n,am:new Date().toLocaleDateString("de-DE",{day:"numeric",month:"numeric",year:"numeric"})}; const ok=speichern();
+    document.getElementById("verlust").innerHTML=verlust(p); verbinde();
+    if(!ok) sage(document.getElementById("rechner"),NICHT,true);
+    document.getElementById("ergebnis").focus({preventScroll:true}); document.getElementById("ergebnis").scrollIntoView({block:"start"});
+  };
+  const w=document.getElementById("weg");
+  if(w) w.onclick=()=>{ if(confirm(`${p.name} aus VALORA entfernen? Dein Depot bei Trade Republic ändert sich dadurch nicht.`)){ liste=liste.filter(x=>x!==p); speichern(); gehe("briefing"); } };
+  verbindeImport();
+  const n=document.getElementById("neu"); if(!n) return;
+  const fund=document.getElementById("fund"), mehr=document.getElementById("mehr");
+  const suche=()=>{
+    const s=reinigen(n.isin.value), b=BEKANNT[s], gut=isinOk(s);
+    n.isin.removeAttribute("aria-invalid"); mehr.hidden=!(gut&&!b);
+    fund.innerHTML=b?`Gefunden: <b>${esc(b[0])}</b> (${b[1]})`:gut?"Die ISIN ist gültig, steht aber noch nicht in der Liste. Trage bitte den Namen ein.":s.length>=12?"Diese ISIN stimmt nicht. Prüfe bitte, ob ein Zeichen vertauscht ist.":"";
+  };
+  n.isin.oninput=suche;
+  n.onsubmit=e=>{
+    e.preventDefault(); suche();
+    const s=reinigen(n.isin.value), b=BEKANNT[s], falsch=(t,i)=>{i.setAttribute("aria-invalid",true);sage(n,t,true);i.focus()};
+    if(!isinOk(s)) return falsch("Bitte eine gültige ISIN mit zwölf Zeichen eingeben.",n.isin);
+    if(liste.some(x=>x.id===s)) return falsch("Diese Position hast du schon.",n.isin);
+    const name=b?b[0]:n.elements.name.value.trim(); if(!name) return falsch("Bitte den Namen eintragen.",n.elements.name);
+    const k=lies(n.kauf,false); if(k.fehler){sage(n,k.fehler,true);k.input.focus();return}
+    liste.push({id:s,name,art:b?b[1]:n.art.value,...(k.n?{kauf:k.n}:{})});
+    const ok=speichern(); zeichne(); sage(document.getElementById("neu"),ok?`${name} hinzugefügt.`:NICHT,!ok);
+  };
+}
+
+/* ---------- Anzeigen ---------- */
+const inhalt=document.getElementById("inhalt");
+function zeichne(){
+  const p=ort==="position"&&liste.find(x=>x.id===offen);
+  inhalt.innerHTML=p?seitePosition(p):{positionen:seitePositionen,meldung:seiteMeldung}[ort]?.()||seiteBriefing();
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.gehe===(ort==="position"?"briefing":ort)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  verbinde();
+}
+function gehe(o,id=null){ort=o;offen=id;zeichne();inhalt.focus({preventScroll:true});scrollTo(0,0)}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-gehe]"), o=e.target.closest("[data-offen]");
+  if(g) gehe(g.dataset.gehe); else if(o) gehe("position",o.dataset.offen);
+});
+document.getElementById("probe").hidden=!B?.probe;
+// Beim erneuten Öffnen an einem neuen Tag das frische Briefing holen
+const geladen=heuteIso();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(heuteIso()!==geladen||alter()>=1&&Date.now()-start0>6e5)) location.reload()});
+zeichne();
+</script>
+</body>
+</html>

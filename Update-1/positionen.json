@@ -1,0 +1,6 @@
+[
+  {"id":"US5949181045","name":"Microsoft","art":"Aktie","yahoo":"MSFT","suche":"Microsoft stock","sucheDeutsch":"Microsoft Aktie","stichwort":"Microsoft|MSFT","kurs":["MSF.DE","MSF.F"],"suchePrognose":"Microsoft (analyst OR \"price target\")"},
+  {"id":"US5533681012","name":"MP Materials","art":"Aktie","yahoo":"MP","suche":"\"MP Materials\"","sucheDeutsch":"\"MP Materials\"","stichwort":"MP Materials|rare.earth|Seltene.Erden","kurs":["55H0.DE","55H0.F"],"suchePrognose":"\"MP Materials\" (analyst OR \"price target\" OR forecast)"},
+  {"id":"IE00B4L5Y983","name":"iShares Core MSCI World","art":"ETF","yahoo":"","suche":"\"Wall Street\" OR \"global stocks\" OR \"world stocks\" OR \"Fed rate\"","sucheDeutsch":"\"MSCI World\" OR Weltbörsen","stichwort":"stocks|shares|Wall St|S&P 500|\\bFed\\b|inflation|MSCI|equit|interest rate|Weltbörse|Aktienm|Zins","kurs":["EUNL.DE","EUNL.F"],"suchePrognose":"(stocks OR \"S&P 500\" OR equities) 2027 (outlook OR forecast OR strategist)"},
+  {"id":"BTC","name":"Bitcoin","art":"Krypto","yahoo":"BTC-USD","suche":"Bitcoin","sucheDeutsch":"Bitcoin Kurs","stichwort":"Bitcoin|BTC","kurs":["BTC-EUR"],"suchePrognose":"Bitcoin 2027 (forecast OR \"price target\" OR predicts)"}
+]
